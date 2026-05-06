@@ -87,17 +87,23 @@ scripts/                Utility scripts (clang_format.sh, install-git-hooks.sh)
 ## Prerequisites
 
 - CMake 3.28+
-- C++20 compiler (GCC 12+, Clang 16+)
+- C++20 compiler (GCC 13+, Clang 16+)
 - Python 3.10+ (for ISA code generation only)
+- libdrm development headers (required for KFD ioctl definitions)
 - OpenGL (optional, for the GUI - auto-detected)
 - ROCm&trade; toolchain (optional, for compiling HIP test kernels)
 
 Third-party dependencies (Google Test, FlatBuffers, GLFW, Dear ImGui, imnodes,
 ImPlot) are fetched automatically via CMake `FetchContent`.
 
-On Debian/Ubuntu systems, building the gui requires these development packages:
+On Debian/Ubuntu systems:
 
 ```bash
+# Required for C++20 <format> support and KFD headers
+sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+sudo apt install gcc-13 g++-13 libdrm-dev
+
+# Optional: GUI dependencies
 sudo apt install libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev
 ```
 

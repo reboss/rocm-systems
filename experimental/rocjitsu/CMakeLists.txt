@@ -271,3 +271,9 @@ endif()
 install(DIRECTORY configs/ DESTINATION ${CMAKE_INSTALL_DATADIR}/rocjitsu/configs)
 install(DIRECTORY schemas/ DESTINATION ${CMAKE_INSTALL_DATADIR}/rocjitsu/schemas
         FILES_MATCHING PATTERN "*.fbs")
+
+# Environment setup script: share/rocjitsu/
+configure_file(${CMAKE_SOURCE_DIR}/scripts/rocjitsu-env.sh.in
+               ${CMAKE_BINARY_DIR}/rocjitsu-env.sh @ONLY)
+install(FILES ${CMAKE_BINARY_DIR}/rocjitsu-env.sh
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/rocjitsu)
